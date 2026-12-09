@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" width="330" height="64">
   <rect width="64" height="64" rx="16" fill="#C8F031"/>
-  <rect x="21" y="27" width="12" height="25" rx="6" fill="#0A0D12"/>
-  <circle cx="40" cy="17" r="7.5" fill="#0A0D12"/>
-  <rect x="18" y="13" width="12" height="3.6" rx="1.8" fill="#0A0D12"/>
-  <rect x="22" y="19" width="8" height="3.6" rx="1.8" fill="#0A0D12"/>
-  <text x="80" y="43" font-family="Outfit, 'Helvetica Neue', Arial, sans-serif" font-size="34" letter-spacing="-0.5" fill="#0A0D12"><tspan font-weight="700">insports</tspan><tspan font-weight="400" fill="#6B7A00" dx="7">tech</tspan></text>
+  <rect x="23" y="16" width="9" height="34" rx="4.5" fill="#0A0D12"/>
+  <circle cx="41" cy="26" r="9.5" fill="none" stroke="#0A0D12" stroke-width="8"/>
+  <rect x="9" y="17" width="10" height="3.6" rx="1.8" fill="#0A0D12"/>
+  <rect x="12" y="23" width="7" height="3.6" rx="1.8" fill="#0A0D12"/>
+  <text x="80" y="43" font-family="Outfit, 'Helvetica Neue', Arial, sans-serif" font-size="34" letter-spacing="-0.5" fill="#0A0D12"><tspan font-weight="700">pentech</tspan><tspan font-weight="400" fill="#6B7A00" dx="7">consults</tspan></text>
 </svg>
