@@ -1,558 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>InSports Technologies - Spotip Football App</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insports Tech — Sports technology from Abuja</title>
+  <meta name="description" content="Insports Tech builds software for sport: FitKit for sportswear stores and gyms, and Spotip, the sports prediction app. Based in Asokoro, Abuja.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0A0D12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0D12;
+      --surface: #12161D;
+      --surface-2: #1A1F28;
+      --line: #252B36;
+      --text: #F4F6F8;
+      --muted: #9AA3B2;
+      --accent: #C8F031;
+      --radius: 18px;
+      --wrap: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: Outfit, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
 
-      body {
-        font-family: "Inter", "Segoe UI", sans-serif;
-        background: #0a0e27;
-        color: #e0e0e0;
-        overflow-x: hidden;
-      }
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(10, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; letter-spacing: -0.3px; }
+    .brand img { width: 34px; height: 34px; }
+    .brand b { font-weight: 700; }
+    .brand span { color: var(--accent); font-weight: 400; }
+    .nav ul { display: flex; gap: 32px; list-style: none; font-size: 15px; color: var(--muted); }
+    .nav ul a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px;
+      font-weight: 600; font-size: 15px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    .btn-ghost:hover { background: var(--surface-2); }
+    .nav .btn { padding: 9px 18px; font-size: 14px; }
 
-      /* Animated Stadium Background */
-      .hero {
-        position: relative;
-        height: 100vh;
-        background: linear-gradient(
-          135deg,
-          #1a1f3a 0%,
-          #0f1219 50%,
-          #1a1f3a 100%
-        );
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
+    /* Hero */
+    .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+      opacity: .45; pointer-events: none;
+    }
+    .hero .wrap { position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+    }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      font-size: clamp(40px, 7vw, 76px); line-height: 1.04; letter-spacing: -2px;
+      font-weight: 700; margin: 24px 0 22px; max-width: 14ch;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 56ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .stats div { font-size: 14px; color: var(--muted); }
+    .stats strong { display: block; font-size: 28px; color: var(--text); font-weight: 600; letter-spacing: -0.5px; }
 
-      .stadium-bg {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        opacity: 0.15;
-        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800"><defs><radialGradient id="stadium-light" cx="50%" cy="30%" r="60%"><stop offset="0%" style="stop-color:%23ffffff;stop-opacity:0.3" /><stop offset="100%" style="stop-color:%23000000;stop-opacity:0" /></radialGradient><pattern id="stadium-seats" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="6" height="6" fill="%23ff6b35" opacity="0.4"/><rect x="10" y="2" width="6" height="6" fill="%23ff6b35" opacity="0.4"/><rect x="2" y="10" width="6" height="6" fill="%23ff6b35" opacity="0.4"/><rect x="10" y="10" width="6" height="6" fill="%23ff6b35" opacity="0.4"/></pattern></defs><ellipse cx="700" cy="150" rx="800" ry="200" fill="url(%23stadium-light)"/><rect y="200" width="1400" height="600" fill="url(%23stadium-seats)"/><ellipse cx="700" cy="500" rx="600" ry="300" fill="%23155e0f" opacity="0.3"/><g stroke="%23ffffff" stroke-width="3" fill="none" opacity="0.2"><rect x="300" y="350" width="800" height="300"/><line x1="700" y1="350" x2="700" y2="650"/><circle cx="700" cy="500" r="80"/></g></svg>');
-        background-size: cover;
-        background-position: center;
-        animation: stadiumPulse 4s ease-in-out infinite;
-      }
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-head { max-width: 640px; margin-bottom: 48px; }
+    .section-head h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -1.2px; font-weight: 700; margin: 16px 0 14px; }
+    .section-head p { color: var(--muted); font-size: 18px; }
 
-      @keyframes stadiumPulse {
-        0%,
-        100% {
-          opacity: 0.1;
-        }
-        50% {
-          opacity: 0.2;
-        }
-      }
+    /* Products */
+    .product {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      overflow: hidden; margin-bottom: 24px;
+    }
+    .product-body { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+    .product-tag { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .product-tag img, .product-tag .fk { width: 44px; height: 44px; border-radius: 12px; }
+    .product-tag strong { font-size: 26px; letter-spacing: -0.5px; }
+    .product-tag small { display: block; font-size: 13px; color: var(--muted); line-height: 1.2; }
+    .product-body > p { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+    .features { list-style: none; display: grid; gap: 12px; margin-bottom: 32px; }
+    .features li { display: flex; gap: 12px; font-size: 15.5px; }
+    .features li::before {
+      content: ""; flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%;
+      background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%23C8F031' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;
+    }
+    .product-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .product-visual { position: relative; min-height: 440px; background: var(--surface-2); }
+    .product.reverse .product-visual { order: -1; }
 
-      .hero-overlay {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(
-          ellipse at center,
-          transparent 0%,
-          rgba(0, 0, 0, 0.6) 100%
-        );
-        pointer-events: none;
-      }
+    /* FitKit dashboard mock */
+    .fk { background: var(--accent); display: grid; place-items: center; }
+    .fk svg { width: 24px; height: 24px; }
+    .dash-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 36px; }
+    .dash {
+      width: 100%; max-width: 440px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.45);
+      font-size: 13px; overflow: hidden;
+    }
+    .dash-top { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .dash-top i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+    .dash-top span { margin-left: 8px; color: var(--muted); font-size: 12px; }
+    .dash-tabs { display: flex; gap: 6px; padding: 14px 16px 0; }
+    .dash-tabs b { font-weight: 500; padding: 5px 12px; border-radius: 999px; color: var(--muted); background: var(--surface); }
+    .dash-tabs b.on { color: var(--text); background: var(--surface-2); }
+    .dash-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 16px; }
+    .dash-cards div { background: var(--surface); border-radius: 10px; padding: 10px 12px; color: var(--muted); font-size: 11.5px; }
+    .dash-cards strong { display: block; color: var(--text); font-size: 18px; font-weight: 600; }
+    .dash-bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; padding: 0 16px; }
+    .dash-bars i { flex: 1; background: var(--surface-2); border-radius: 4px 4px 0 0; }
+    .dash-bars i.hi { background: var(--accent); }
+    .dash-list { padding: 14px 16px 16px; display: grid; gap: 8px; }
+    .dash-list div { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface); border-radius: 8px; }
+    .dash-list em { font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+    .dash-list em.ok { color: var(--accent); }
 
-      .hero-content {
-        position: relative;
-        z-index: 10;
-        text-align: center;
-        animation: heroSlide 0.8s ease;
-      }
+    /* Spotip visual */
+    .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.8); }
+    .photo-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,13,18,.85), rgba(10,13,18,0) 55%); }
+    .tip-card {
+      position: absolute; left: 28px; right: 28px; bottom: 28px; max-width: 340px;
+      background: rgba(18, 22, 29, .92); backdrop-filter: blur(8px);
+      border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+    }
+    .tip-card small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .tip-card .teams { display: flex; justify-content: space-between; font-weight: 600; margin: 6px 0 12px; }
+    .meter { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 72%; background: #2F6BFF; border-radius: 999px; }
+    .tip-card .row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 8px; }
 
-      .brand {
-        font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-        color: #ff6b35;
-        margin-bottom: 10px;
-        font-weight: 600;
-        animation: fadeInDown 0.6s ease;
-      }
+    /* About */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .pillar .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; margin-bottom: 20px; }
+    .pillar .ico svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pillar h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .pillar p { color: var(--muted); font-size: 15.5px; }
 
-      .hero-content h1 {
-        font-size: 5rem;
-        font-weight: 900;
-        margin-bottom: 15px;
-        background: linear-gradient(
-          135deg,
-          #ff6b35 0%,
-          #ffa500 50%,
-          #ff6b35 100%
-        );
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
-        animation: fadeInDown 0.8s ease;
-        line-height: 1.1;
-      }
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+    .contact-info { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; gap: 16px; }
+    .contact-item .ico { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; }
+    .contact-item .ico svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-item small { display: block; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+    .contact-item p, .contact-item a { font-size: 18px; font-weight: 500; }
+    .contact-item a:hover { color: var(--accent); }
+    .contact-info .btn { align-self: flex-start; margin-top: auto; }
+    .map { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); min-height: 380px; background: var(--surface); }
+    .map-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 15px; }
+    .map-fallback strong { display: block; color: var(--text); font-size: 22px; }
+    .map iframe { position: relative; }
+    .map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95); }
 
-      .hero-content .tagline {
-        font-size: 1.5rem;
-        margin-bottom: 30px;
-        color: #b0b0b0;
-        animation: fadeInUp 0.8s ease 0.2s both;
-        font-weight: 300;
-        letter-spacing: 1px;
-      }
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+    footer .brand { font-size: 18px; color: var(--text); }
+    footer .brand img { width: 28px; height: 28px; }
 
-      .hero-subtitle {
-        font-size: 1.1rem;
-        color: #888;
-        margin-bottom: 40px;
-        animation: fadeInUp 0.8s ease 0.3s both;
-      }
+    @media (max-width: 900px) {
+      .nav ul { display: none; }
+      .product { grid-template-columns: 1fr; }
+      .product.reverse .product-visual { order: 0; }
+      .product-visual { min-height: 360px; }
+      .dash-stage { position: relative; inset: auto; padding: 28px 20px; }
+      .product-body { padding: 32px 24px; }
+      .pillars { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      .contact-info { padding: 28px 24px; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 64px 0 48px; }
+      section { padding: 64px 0; }
+      .stats { gap: 28px; }
+      .dash-stage { padding: 20px; }
+      .dash-cards strong { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
 
-      .cta-buttons {
-        display: flex;
-        gap: 20px;
-        justify-content: center;
-        flex-wrap: wrap;
-        animation: fadeInUp 0.8s ease 0.4s both;
-      }
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Insports Tech home">
+      <img src="brand/logo-mark.svg" alt="">
+      <div><b>insports</b><span> tech</span></div>
+    </a>
+    <ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+2349031909815" class="btn btn-primary">Call us</a>
+  </div>
+</header>
 
-      .cta-button {
-        padding: 16px 50px;
-        font-size: 1.1rem;
-        border: none;
-        border-radius: 50px;
-        cursor: pointer;
-        text-decoration: none;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .cta-button.primary {
-        background: linear-gradient(135deg, #ff6b35 0%, #ff8a50 100%);
-        color: white;
-        box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4);
-      }
-
-      .cta-button.primary:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 40px rgba(255, 107, 53, 0.6);
-      }
-
-      .cta-button.secondary {
-        background: transparent;
-        color: #ff6b35;
-        border: 2px solid #ff6b35;
-      }
-
-      .cta-button.secondary:hover {
-        background: rgba(255, 107, 53, 0.1);
-        transform: translateY(-4px);
-      }
-
-      @keyframes fadeInDown {
-        from {
-          opacity: 0;
-          transform: translateY(-30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes heroSlide {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-
-      /* Features Section */
-      .features {
-        padding: 120px 20px;
-        background: linear-gradient(180deg, #0a0e27 0%, #151829 100%);
-        position: relative;
-      }
-
-      .features::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #ff6b35, transparent);
-      }
-
-      .features-container {
-        max-width: 1300px;
-        margin: 0 auto;
-      }
-
-      .section-title {
-        font-size: 3.5rem;
-        text-align: center;
-        margin-bottom: 80px;
-        background: linear-gradient(135deg, #ff6b35, #ffa500);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        font-weight: 900;
-      }
-
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 40px;
-      }
-
-      .feature-card {
-        background: linear-gradient(
-          135deg,
-          rgba(255, 107, 53, 0.05) 0%,
-          rgba(255, 165, 0, 0.02) 100%
-        );
-        border: 1px solid rgba(255, 107, 53, 0.2);
-        padding: 50px 30px;
-        border-radius: 20px;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(10px);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .feature-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #ff6b35, transparent);
-      }
-
-      .feature-card:hover {
-        border-color: rgba(255, 107, 53, 0.5);
-        background: linear-gradient(
-          135deg,
-          rgba(255, 107, 53, 0.1) 0%,
-          rgba(255, 165, 0, 0.05) 100%
-        );
-        transform: translateY(-10px);
-        box-shadow: 0 20px 50px rgba(255, 107, 53, 0.2);
-      }
-
-      .feature-icon {
-        font-size: 3.5rem;
-        margin-bottom: 20px;
-        display: inline-block;
-        animation: float 3s ease-in-out infinite;
-      }
-
-      .feature-card h3 {
-        font-size: 1.5rem;
-        margin-bottom: 15px;
-        color: #ff6b35;
-        font-weight: 700;
-      }
-
-      .feature-card p {
-        color: #a0a0a0;
-        font-size: 1rem;
-        line-height: 1.7;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      /* Fun Games Notice */
-      .fun-notice {
-        margin: 100px 20px;
-        padding: 60px 40px;
-        background: linear-gradient(
-          135deg,
-          rgba(102, 126, 234, 0.1) 0%,
-          rgba(118, 75, 162, 0.1) 100%
-        );
-        border: 2px solid rgba(102, 126, 234, 0.3);
-        border-radius: 20px;
-        max-width: 1000px;
-        margin-left: auto;
-        margin-right: auto;
-        backdrop-filter: blur(20px);
-        animation: slideUp 0.8s ease;
-      }
-
-      .fun-notice h2 {
-        font-size: 2.2rem;
-        margin-bottom: 20px;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .fun-notice p {
-        font-size: 1.1rem;
-        color: #d0d0d0;
-        line-height: 1.8;
-      }
-
-      @keyframes slideUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      /* Footer */
-      footer {
-        background: #050815;
-        border-top: 1px solid rgba(255, 107, 53, 0.2);
-        color: #999;
-        padding: 60px 20px;
-      }
-
-      .footer-container {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .footer-brand {
-        font-size: 1.8rem;
-        color: #ff6b35;
-        margin-bottom: 30px;
-        font-weight: 800;
-      }
-
-      .footer-content {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 50px;
-        margin-bottom: 40px;
-      }
-
-      .footer-section h3 {
-        color: #ff6b35;
-        margin-bottom: 15px;
-        font-size: 1.1rem;
-      }
-
-      .contact-email {
-        margin-bottom: 15px;
-      }
-
-      .contact-email a {
-        color: #ff6b35;
-        text-decoration: none;
-        transition: color 0.3s;
-      }
-
-      .contact-email a:hover {
-        color: #ffa500;
-      }
-
-      .footer-links {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .footer-links a {
-        color: #999;
-        text-decoration: none;
-        transition: all 0.3s;
-      }
-
-      .footer-links a:hover {
-        color: #ff6b35;
-        padding-left: 5px;
-      }
-
-      .footer-bottom {
-        border-top: 1px solid rgba(255, 107, 53, 0.1);
-        padding-top: 30px;
-        text-align: center;
-        font-size: 0.9rem;
-        color: #555;
-      }
-
-      @media (max-width: 768px) {
-        .hero-content h1 {
-          font-size: 3rem;
-        }
-
-        .hero-content .tagline {
-          font-size: 1.2rem;
-        }
-
-        .section-title {
-          font-size: 2.2rem;
-        }
-
-        .cta-buttons {
-          flex-direction: column;
-          align-items: center;
-        }
-
-        .cta-button {
-          width: 100%;
-          max-width: 300px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Hero Section with Stadium -->
-    <section class="hero">
-      <div class="stadium-bg"></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <div class="brand">InSports Technologies</div>
-        <h1>SPOTIP</h1>
-        <p class="tagline">The Ultimate Football Experience</p>
-        <p class="hero-subtitle">
-          Live Scores • Breaking News • Fun Predictions
-        </p>
-        <div class="cta-buttons">
-          <a
-            href="https://play.google.com/store/apps/details?id=com.insports.insports"
-            class="cta-button primary"
-            >Download Spotip Now</a
-          >
-          <a href="#features" class="cta-button secondary">Learn More</a>
-        </div>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i></i>Sports technology · Abuja, Nigeria</span>
+      <h1>Software that keeps sport <em>moving.</em></h1>
+      <p class="lead">Insports Tech builds digital tools for the business and the passion of sport — from running sportswear stores and gyms, to making smarter calls on the game.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">See our products</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
-    </section>
+      <div class="stats">
+        <div><strong>2</strong>Products in market</div>
+        <div><strong>Web &amp; mobile</strong>iOS, Android and browser</div>
+        <div><strong>Abuja</strong>Built in Nigeria</div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-      <div class="features-container">
-        <h2 class="section-title">What's Inside Spotip</h2>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Live Scores</h3>
-            <p>
-              Real-time match updates, statistics, and instant notifications for
-              all major football leagues worldwide.
-            </p>
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i></i>Our products</span>
+        <h2>Built for people who live and work in sport.</h2>
+        <p>Two products, one goal: make sport easier to run and more fun to follow.</p>
+      </div>
+
+      <!-- FitKit -->
+      <article class="product">
+        <div class="product-body">
+          <div class="product-tag">
+            <div class="fk" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0A0D12" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
+            </div>
+            <div><strong>FitKit</strong><small>Store &amp; gym management</small></div>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon">📰</div>
-            <h3>Football News</h3>
-            <p>
-              Stay ahead with breaking news, transfer rumors, team updates, and
-              expert analysis from the football world.
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🎮</div>
-            <h3>Fun Predictions</h3>
-            <p>
-              Test your football knowledge with engaging prediction games.
-              Compete with friends and climb the leaderboards.
-            </p>
+          <p>One place to run a sportswear store or a gym. Track stock and sales, manage members and payments, and see how the business is doing at a glance.</p>
+          <ul class="features">
+            <li>Inventory, point of sale and low-stock alerts for sportswear stores</li>
+            <li>Gym memberships, renewals and member check-ins</li>
+            <li>Payments, receipts and daily sales reports</li>
+            <li>Staff accounts with the right access for each role</li>
+          </ul>
+          <div class="product-actions">
+            <a href="#contact" class="btn btn-primary">Request a demo</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Important Notice -->
-    <section class="fun-notice">
-      <h2>🎯 Fun Predictions - Entertainment Only</h2>
-      <p>
-        Spotip's prediction games are designed purely for entertainment and fun.
-        <strong>No real money, cash rewards, or gambling is involved</strong>.
-        Play freely, make your predictions, and enjoy testing your football
-        expertise without any financial risk.
-      </p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <div class="footer-container">
-        <div class="footer-brand">InSports Technologies</div>
-
-        <div class="footer-content">
-          <div class="footer-section">
-            <h3>Get in Touch</h3>
-            <div class="contact-email">
-              <p style="margin-bottom: 8px; color: #aaa">Email:</p>
-              <a href="mailto:contact@insportstechnologies.com"
-                >admin@insportstechnologies.com</a
-              >
-            </div>
-          </div>
-
-          <div class="footer-section">
-            <h3>Legal</h3>
-            <div class="footer-links">
-              <a href="privacy.html">Privacy Policy</a>
-              <a href="terms.html">Terms & Conditions</a>
-              <a href="mailto:support@insportstechnologies.com">Support</a>
-            </div>
-          </div>
-
-          <div class="footer-section">
-            <h3>Spotip</h3>
-            <div class="footer-links">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.insports.insports"
-                >Google Play Store</a
-              >
-              <p style="color: #666; margin-top: 15px; font-size: 0.9rem">
-                Available on Android
-              </p>
+        <div class="product-visual" aria-hidden="true">
+          <div class="dash-stage">
+            <div class="dash">
+              <div class="dash-top"><i></i><i></i><i></i><span>FitKit · Dashboard</span></div>
+              <div class="dash-tabs"><b class="on">Overview</b><b>Store</b><b>Gym</b></div>
+              <div class="dash-cards">
+                <div><strong>₦486k</strong>Sales today</div>
+                <div><strong>142</strong>Check-ins</div>
+                <div><strong>6</strong>Low stock</div>
+              </div>
+              <div class="dash-bars">
+                <i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:75%"></i><i style="height:55%"></i><i class="hi" style="height:92%"></i><i style="height:68%"></i>
+              </div>
+              <div class="dash-list">
+                <div>Training jersey · M <em>4 left</em></div>
+                <div>Monthly membership renewal <em class="ok">Paid</em></div>
+              </div>
             </div>
           </div>
         </div>
+      </article>
 
-        <div class="footer-bottom">
-          <p>
-            &copy; 2025 InSports Technologies. All rights reserved. | Spotip -
-            Football at Your Fingertips
-          </p>
+      <!-- Spotip -->
+      <article class="product reverse">
+        <div class="product-body">
+          <div class="product-tag">
+            <img src="images/spotip-mark.png" alt="">
+            <div><strong>Spotip</strong><small>Sports prediction app</small></div>
+          </div>
+          <p>Live scores, data-driven predictions and form streaks for the matches you care about — all in one fast, simple app.</p>
+          <ul class="features">
+            <li>AI-powered match predictions with win probabilities</li>
+            <li>Live scores and match updates</li>
+            <li>Streaks and “highly likely” picks to spot form fast</li>
+            <li>Football news in one feed</li>
+          </ul>
+          <div class="product-actions">
+            <a href="https://apps.apple.com/app/id6779094170" class="btn btn-primary" target="_blank" rel="noopener">App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.spotipapp.spotipapp" class="btn btn-ghost" target="_blank" rel="noopener">Google Play</a>
+          </div>
+        </div>
+        <div class="product-visual">
+          <img class="photo" src="images/spotip-ball.jpg" alt="Football boot resting on a match ball">
+          <div class="photo-shade"></div>
+          <div class="tip-card" aria-hidden="true">
+            <small>Prediction · Home win</small>
+            <div class="teams"><span>Home FC</span><span>Away United</span></div>
+            <div class="meter"><i></i></div>
+            <div class="row"><span>Win probability</span><span>72%</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i></i>About us</span>
+        <h2>Sport runs on people. We build the tools behind them.</h2>
+        <p>Insports Tech is a sports technology company in Abuja. We design, build and run software for store owners, gym operators and fans across Nigeria and beyond.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Data first</h3>
+          <p>Clear numbers and reports, so owners and fans can make better decisions.</p>
+        </div>
+        <div class="pillar">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3>Mobile ready</h3>
+          <p>Our products work on the phones and connections people actually use.</p>
+        </div>
+        <div class="pillar">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Built to last</h3>
+          <p>Reliable, secure software with local support when you need it.</p>
         </div>
       </div>
-    </footer>
-  </body>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><i></i>Contact</span>
+        <h2>Let’s talk sport and technology.</h2>
+        <p>Want a FitKit demo, a partnership or just to say hello? Call us or drop by the office.</p>
+      </div>
+      <div class="contact">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+            <div><small>Address</small><p>1214 Adamu Aliero Crescent,<br>Asokoro, Abuja</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+            <div><small>Phone</small><a href="tel:+2349031909815">0903 190 9815</a></div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=1214+Adamu+Aliero+Crescent+Asokoro+Abuja" class="btn btn-ghost" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="map">
+          <div class="map-fallback"><div><strong>Asokoro, Abuja</strong>Adamu Aliero Crescent</div></div>
+          <iframe title="Map showing Insports Tech, Asokoro, Abuja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Adamu%20Aliero%20Crescent%2C%20Asokoro%2C%20Abuja&amp;z=15&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="brand/logo-mark.svg" alt=""><div><b>insports</b><span> tech</span></div></a>
+    <span>© <span id="year">2026</span> Insports Tech. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
 </html>
